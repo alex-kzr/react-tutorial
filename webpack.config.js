@@ -8,19 +8,23 @@ module.exports = {
         filename: 'bundle.js',
         publicPath: '/app/'
     },
+    devServer: {
+        static: { directory: path.resolve(__dirname, 'src') },
+        devMiddleware: { publicPath: '/app/' }
+    },
     module: {
         rules: [
             {
                 test: /\.js$/,
                 include: path.resolve(__dirname, 'src'),
                 loader: 'babel-loader',
-                query: {
-                    presets: ['@babel/react', '@babel/preset-env']
+                options: {
+                    presets: [['@babel/preset-react', { runtime: 'classic' }], '@babel/preset-env']
                 }
             },
             {
                 test: /\.css$/,
-                loader: 'style-loader!css-loader'
+                use: ['style-loader', 'css-loader']
             }
         ]
     }
